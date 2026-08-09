@@ -1,0 +1,6 @@
+# generated deck assets — rebuild with `node make-clip.mjs`
+dist/
+
+node_modules/
+.DS_Store
+Thumbs.db
