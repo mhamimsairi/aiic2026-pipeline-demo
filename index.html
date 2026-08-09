@@ -459,7 +459,8 @@ function ruleStatus(i, s, step, activated) {
 function narration(s, step) {
   const jF = s.J.filter(v => !v).length, tF = s.T.filter(v => !v).length, pF = s.P.filter(v => !v).length;
   const k = validatedIds().length;
-  const pl = (n, verb) => n + ' rule' + (n > 1 ? 's ' + verb + 's' : ' ' + verb);
+  // "1 rule fails" / "8 rules fail"
+  const pl = (n, verb) => n + ' rule' + (n > 1 ? 's ' + verb : ' ' + verb + 's');
   switch (step) {
     case 0: return { k:'Step 1 · Query', t:'A citizen asks a question in plain language',
       b:'The system infers the context it must govern by: jurisdiction Jₒ = ' + s.jq + ', timestamp tₒ = ' + s.tq + '. No AI generation has happened — and none will until every check below is settled.' };
