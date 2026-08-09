@@ -13,7 +13,7 @@
  *   node make-clip.mjs                 # S1, all 8 steps, 2.5s per step
  *   node make-clip.mjs --scenario S4   # the provenance scenario
  *   node make-clip.mjs --hold 2000     # faster
- *   node make-clip.mjs --dark
+ *   node make-clip.mjs --light          # cream/navy instead of dark
  *   node make-clip.mjs --stills-only
  */
 
@@ -35,7 +35,7 @@ const flag = name => process.argv.includes('--' + name);
 
 const SCENARIO   = String(arg('scenario', 'S1')).toUpperCase();
 const HOLD_MS    = Number(arg('hold', 2500));
-const DARK       = flag('dark');
+const LIGHT      = flag('light');   // dark is the demo's default
 const STILLS_ONLY= flag('stills-only');
 const WIDTH      = Number(arg('width', 1920));
 const HEIGHT     = Math.round(WIDTH * 9 / 16);
@@ -75,7 +75,7 @@ console.log(`Capture : ${SCENARIO}, ${STEP_NAMES.length} steps at ${WIDTH}x${HEI
 for (let step = 0; step < STEP_NAMES.length; step++) {
   const name = `${String(step + 1).padStart(2, '0')}-${SCENARIO.toLowerCase()}-${STEP_NAMES[step]}.png`;
   const out  = join(stillsDir, name);
-  const url  = `${base}?s=${SCENARIO}&step=${step}${DARK ? '&dark=1' : ''}`;
+  const url  = `${base}?s=${SCENARIO}&step=${step}${LIGHT ? '&dark=0' : ''}`;
 
   execFileSync(CHROME, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars',
@@ -104,7 +104,7 @@ writeFileSync(listPath,
   shots.map(f => `file '${f.replace(/\\/g, '/')}'\nduration ${holdSec}`).join('\n') +
   `\nfile '${shots.at(-1).replace(/\\/g, '/')}'\n`);
 
-const mp4 = join(DIST, `${SCENARIO.toLowerCase()}-pipeline${DARK ? '-dark' : ''}.mp4`);
+const mp4 = join(DIST, `${SCENARIO.toLowerCase()}-pipeline${LIGHT ? '-light' : ''}.mp4`);
 
 execFileSync('ffmpeg', [
   '-y', '-f', 'concat', '-safe', '0', '-i', listPath,

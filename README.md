@@ -34,7 +34,7 @@ Deliberate changes from the original:
 | Graph labels | dark type on dark nodes — **1:1 contrast, invisible** | ≥ 4.5:1 everywhere, both themes |
 | Traversal log | 10.5 px monospace panel | dropped — unreadable past the second row of seats |
 | Baselines | cramped panel under the chat | their own full-width step |
-| Theme | light only | light + dark (`D`) |
+| Theme | light only | dark by default, light on `D` or `?dark=0` |
 | Fonts | Google Fonts CDN | embedded, works with no network |
 
 The contrast defect was verified on the original by computed style, not inferred
@@ -52,7 +52,7 @@ from a screenshot — see `aiic2026-demo-stills-plan-2026-08-10.md` in the vault
 | `A` | autoplay / pause |
 | `R` `Home` | reset to the query |
 | `T` | technical detail — the RDF, SHACL and PROV-O behind the current step |
-| `D` | dark mode |
+| `D` | light / dark |
 | `F` | fullscreen |
 | `?` | key help |
 
@@ -68,7 +68,7 @@ pipeline without touching the laptop.
 | `s` | `S1`…`S5` |
 | `step` | `0`–`7` |
 | `tech` | `1` opens the technical panel |
-| `dark` | `1` dark mode |
+| `dark` | `0` for the cream/navy palette; dark is the default |
 | `auto` | `1` starts autoplay |
 
 Useful for jumping straight to one frame during Q&A instead of stepping there
@@ -112,7 +112,7 @@ Set `CHROME_PATH` if it cannot find a browser.
 | `--scenario` | `S1` | `S1`…`S5` |
 | `--hold` | `2500` | ms per step; `--hold 1800` gives a ~16 s clip |
 | `--width` | `1920` | output width, 16:9 is derived |
-| `--dark` | off | dark theme |
+| `--light` | off | cream/navy palette instead of dark |
 | `--stills-only` | off | skip the video |
 
 ---
